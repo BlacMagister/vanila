@@ -1,3 +1,6 @@
+import { meadow } from "./meadow";
+import { atmosphere } from "./atmosphere";
+import { motion } from "./motion";
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -9,7 +12,7 @@ document.body.append(renderer.domElement);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = T.PCFShadowMap;
 scene.background = new T.Color(0xabe3fa);
-scene.fog = new T.FogExp2(0xc1ecff, 0.031);
+scene.fog = new T.FogExp2(0xc1ecff, 0.021);
 const sky = new T.HemisphereLight(0xfff6ec, 0xffdcbe, 1.65),
   sun = new T.DirectionalLight(0xffedd3, 2);
 sun.position.set(-8, 14, 7);
@@ -54,7 +57,7 @@ const wood = "#854530",
   cream = "#ffefbf",
   roof = "#167376",
   dark = "#24404a";
-shape("#91c859", 0, -0.14, 0, 100, 0.24, 100);
+
 const blocks: number[][] = [];
 function solid(
   c: string,
@@ -202,7 +205,7 @@ for (let j = 0; j < 19; j++)
 for (let j = 0; j < 100; j++) {
   let x = rand() * 52 - 26,
     z = rand() * 32 - 24,
-    h = 3 + rand() * 5;
+    h = 2.6 + rand() * 3.6;
   if ((Math.abs(x) < 6 && z > -9) || (z > 2 && Math.abs(x) < 10)) continue;
   solid(wood, x, 1, z, 0.58, 2, 0.58);
   for (let k = 0; k < 3; k++)
@@ -218,22 +221,11 @@ for (let j = 0; j < 100; j++) {
     );
 }
 for (let j = 0; j < 32; j++)
-  shape("#609e89", rand() * 80 - 40, 0, -33, 8, 5 + rand() * 11, 9, ball);
+  shape("#609e89", rand() * 80 - 40, 0, -33, 8, 2 + rand() * 4, 9, ball);
 for (let j = 0; j < 470; j++) {
   let x = rand() * 24 - 12,
     z = rand() * 18 - 6;
   if (Math.abs(x) < 1.94 || (z < 0.8 && Math.abs(x) < 4.4)) continue;
-  shape(
-    j % 2 ? "#639e38" : "#badb58",
-    x,
-    0.11,
-    z,
-    0.09,
-    0.31,
-    0.082,
-    cone,
-    0.42,
-  );
   if (j % 4 === 0)
     shape(
       ["white", "#ffba21", "#fa7056"][j % 3],
@@ -246,6 +238,9 @@ for (let j = 0; j < 470; j++) {
       ball,
     );
 }
+const grass = meadow(scene, rand),
+  weather = atmosphere(renderer, scene),
+  draw = motion(renderer, scene, cam);
 // Batch static surfaces by visibility group
 for (const group of [world, facade, door]) {
   const list = group.children.map((obj) => {
@@ -335,6 +330,7 @@ window.onresize = resize;
 resize();
 el("quality").onclick = () => {
   low = !low;
+  grass.count = low ? 650 : 2400;
   renderer.shadowMap.enabled = !low;
   el("quality").textContent = low ? "Grafis · Ringan" : "Grafis · Sedang";
   scene.traverse((o) => {
@@ -426,9 +422,10 @@ function frame(now: number) {
   }
   const portrait = cam.aspect < 1;
   const dist = inside ? (portrait ? 9 : 6.6) : portrait ? 11.6 : 9.7;
-  cam.position.set(p.x, inside ? (portrait ? 10 : 7.9) : 4.65, p.z + dist);
-  cam.lookAt(p.x, inside ? 0.35 : 1.55, p.z - 0.8);
-  renderer.render(scene, cam);
+  cam.position.set(p.x, inside ? (portrait ? 10 : 7.9) : 3.15, p.z + dist);
+  cam.lookAt(p.x, inside ? 0.35 : 1.96, p.z - 0.8);
+  weather(cam, now / 1000, night, low, inside);
+  draw(step > 0, inside, low);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
