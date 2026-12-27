@@ -1,5 +1,7 @@
 # Pondok Rubi
 
+**[Mainkan Pondok Rubi di browser](https://blacmagister.github.io/vanila/)**
+
 Jelajahi halaman dan pondok bersama Rubi. Gerakkan Rubi dengan joystick, WASD, atau tombol panah. Tekan E atau ketuk tombol aksi di dekat pintu, lampu, atau tempat tidur. Tidur mengganti siang dan malam.
 
 ## Menjalankan game
