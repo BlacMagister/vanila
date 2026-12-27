@@ -1,6 +1,6 @@
 import * as T from "three";
 import { Sky } from "three/addons/objects/Sky.js";
-import { noise } from "./meadow";
+import { noise } from "./noise.ts";
 
 export function atmosphere(renderer: T.WebGLRenderer, scene: T.Scene) {
   const sky = new Sky();
