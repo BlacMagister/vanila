@@ -1,3 +1,5 @@
+import { landscape } from "./landscape.ts";
+import type { Block } from "./navigation.ts";
 import * as T from "three";
 import { material, type Surface } from "./materials.ts";
 import { SurfaceBatch } from "./surfaces.ts";
@@ -6,10 +8,11 @@ export function buildWorld(scene: T.Scene) {
   const facade = new T.Group(),
     door = new T.Group(),
     world = new T.Group();
-  scene.add(world, facade, door);
+  const furniture = new T.Group(),
+    room = new SurfaceBatch();
+  scene.add(world, facade, door, furniture);
   const box = new T.BoxGeometry(),
-    ball = new T.DodecahedronGeometry(1),
-    cone = new T.ConeGeometry(1, 1, 9);
+    ball = new T.DodecahedronGeometry(1);
   const fixed = new SurfaceBatch(),
     front = new SurfaceBatch(),
     hinge = new SurfaceBatch();
@@ -38,7 +41,7 @@ export function buildWorld(scene: T.Scene) {
     roof = "#167376",
     dark = "#24404a";
 
-  const blocks: number[][] = [];
+  const blocks: Block[] = [];
   function solid(
     batch: SurfaceBatch,
     kind: Surface,
@@ -71,22 +74,22 @@ export function buildWorld(scene: T.Scene) {
     for (let z of [-6.36, -3.25, -0.16])
       shape(fixed, "oak", wood, s * 3.8, 1.6, z, 0.23, 3.25, 0.24);
   }
-  shape(fixed, "linen", "#ca5236", 0, 0.05, -3, 3.7, 0.04, 2.6);
-  shape(fixed, "linen", "#ffbb65", 0, 0.08, -3, 3.4, 0.02, 2.31);
-  shape(fixed, "wool", "#de6439", 0, 0.1, -3, 3.19, 0.03, 2.1);
-  solid(fixed, "oak", wood, -2.55, 0.26, -4.45, 1.95, 0.52, 3.25);
-  shape(fixed, "linen", cream, -2.55, 0.59, -4.45, 1.92, 0.28, 3.2);
-  shape(fixed, "quilt", "#309e99", -2.55, 0.77, -3.94, 1.97, 0.21, 2.25);
-  shape(fixed, "linen", "white", -2.55, 0.83, -5.58, 1.44, 0.24, 0.66);
-  solid(fixed, "oak", wood, 2.7, 0.49, -5.54, 2, 0.98, 1.1);
-  shape(fixed, "oak", trim, 2.7, 1, -5.54, 2.12, 0.13, 1.17);
-  shape(fixed, "brass", dark, 2.7, 1.36, -5.54, 0.12, 0.74, 0.12);
+  shape(room, "linen", "#ca5236", 0, 0.05, -3, 3.7, 0.04, 2.6);
+  shape(room, "linen", "#ffbb65", 0, 0.08, -3, 3.4, 0.02, 2.31);
+  shape(room, "wool", "#de6439", 0, 0.1, -3, 3.19, 0.03, 2.1);
+  solid(room, "oak", wood, -2.55, 0.26, -4.45, 1.95, 0.52, 3.25);
+  shape(room, "linen", cream, -2.55, 0.59, -4.45, 1.92, 0.28, 3.2);
+  shape(room, "quilt", "#309e99", -2.55, 0.77, -3.94, 1.97, 0.21, 2.25);
+  shape(room, "linen", "white", -2.55, 0.83, -5.58, 1.44, 0.24, 0.66);
+  solid(room, "oak", wood, 2.7, 0.49, -5.54, 2, 0.98, 1.1);
+  shape(room, "oak", trim, 2.7, 1, -5.54, 2.12, 0.13, 1.17);
+  shape(room, "brass", dark, 2.7, 1.36, -5.54, 0.12, 0.74, 0.12);
   const bulb = material("shade", "#ffbd40");
   const lamp = new T.Mesh(new T.CylinderGeometry(0.52, 1, 1, 10), bulb);
   lamp.position.set(2.7, 1.91, -5.54);
   lamp.scale.set(0.57, 0.86, 0.57);
   lamp.receiveShadow = true;
-  scene.add(lamp);
+  furniture.add(lamp);
   const light = new T.PointLight(0xffad45, 0, 8);
   light.position.set(2.7, 1.8, -5);
   scene.add(light);
@@ -221,72 +224,10 @@ export function buildWorld(scene: T.Scene) {
   shape(front, "brick", wood, 2.78, 5.96, -3, 1.1, 0.25, 1.14);
   let seed = 923;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let j = 0; j < 19; j++)
-    shape(
-      fixed,
-      "stone",
-      "#efd094",
-      Math.sin(j * 0.55) * 0.37,
-      -0.05,
-      j * 0.73,
-      1.42,
-      0.11,
-      0.77,
-      ball,
-    );
-  for (let j = 0; j < 100; j++) {
-    let x = rand() * 52 - 26,
-      z = rand() * 32 - 24,
-      h = 2.6 + rand() * 3.6;
-    if ((Math.abs(x) < 6 && z > -9) || (z > 2 && Math.abs(x) < 10)) continue;
-    solid(fixed, "bark", wood, x, 1, z, 0.58, 2, 0.58);
-    for (let k = 0; k < 3; k++)
-      shape(
-        fixed,
-        "pine",
-        ["#14645a", "#22805b", "#45994e"][k],
-        x,
-        h * (0.4 + 0.21 * k),
-        z,
-        h * (0.31 - k * 0.05),
-        h * 0.59,
-        h * (0.31 - k * 0.05),
-        cone,
-      );
-  }
-  for (let j = 0; j < 32; j++)
-    shape(
-      fixed,
-      "soil",
-      "#609e89",
-      rand() * 80 - 40,
-      0,
-      -33,
-      8,
-      2 + rand() * 4,
-      9,
-      ball,
-    );
-  for (let j = 0; j < 470; j++) {
-    let x = rand() * 24 - 12,
-      z = rand() * 18 - 6;
-    if (Math.abs(x) < 1.94 || (z < 0.8 && Math.abs(x) < 4.4)) continue;
-    if (j % 4 === 0)
-      shape(
-        fixed,
-        "petal",
-        ["white", "#ffba21", "#fa7056"][j % 3],
-        x,
-        0.28,
-        z,
-        0.12,
-        0.105,
-        0.12,
-        ball,
-      );
-  }
+  const scenery = landscape(scene, blocks, rand);
   fixed.finish(world);
+  room.finish(furniture);
   front.finish(facade);
   hinge.finish(door);
-  return { world, facade, door, bulb, light, blocks, rand };
+  return { world, facade, door, bulb, light, blocks, rand, scenery, furniture };
 }

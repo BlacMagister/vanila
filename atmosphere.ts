@@ -59,13 +59,20 @@ export function atmosphere(renderer: T.WebGLRenderer, scene: T.Scene) {
     new T.ShaderMaterial({
       transparent: true,
       depthWrite: false,
-      uniforms: { time, dark },
+      uniforms: {
+        time,
+        dark,
+        depthMap: { value: null },
+        overlay: { value: false },
+      },
       vertexShader: `
  uniform float time,dark;
  varying float glow;
  void main(){
  vec3 p=position;
  float seed=p.x*31.+p.z;
+ // Wrap the field around the camera, without dragging the motes with Rubi.
+ p.xz=mod(p.xz-modelMatrix[3].xz+vec2(13.,5.),vec2(26.,16.))-vec2(13.,5.);
  p.x+=.55*sin(time*.7+seed);
  p.y+=.38*sin(time+seed);
  p.z+=.45*cos(seed+time*.37);
@@ -76,7 +83,10 @@ export function atmosphere(renderer: T.WebGLRenderer, scene: T.Scene) {
  }`,
       fragmentShader: `
  varying float glow; uniform float dark;
+ uniform bool overlay;
+ uniform sampler2D depthMap;
  void main(){
+ if(overlay && gl_FragCoord.z>texelFetch(depthMap,ivec2(gl_FragCoord.xy),0).r) discard;
  float r=length(gl_PointCoord-.5)*2.;
  gl_FragColor=vec4(1.,.91,.32,glow*(1.-smoothstep(.1,1.,r))*(.76+.24*dark));
  #include <colorspace_fragment>
@@ -91,16 +101,24 @@ export function atmosphere(renderer: T.WebGLRenderer, scene: T.Scene) {
       Math.random() * 16 - 5,
     );
   dust.geometry.setAttribute("position", new T.Float32BufferAttribute(pts, 3));
-  scene.add(dust);
+  // Dust animates independently over the cached colour and depth buffers.
+  const overlay = new T.Scene();
+  overlay.add(dust);
   let next = 0;
   const flat = new T.Color();
-  return (
+  function weather(
     cam: T.PerspectiveCamera,
     t: number,
     night: boolean,
     low: boolean,
     inside: boolean,
-  ) => {
+    x: number,
+    z: number,
+  ) {
+    dust.position.set(x, 0, z - 5);
+    if (low && dust.parent !== scene) scene.add(dust);
+    if (!low && dust.parent !== overlay) overlay.add(dust);
+    dust.material.uniforms.overlay.value = !low;
     time.value = t;
     dust.visible = !inside;
     dust.geometry.setDrawRange(0, low ? 80 : 320);
@@ -124,6 +142,14 @@ export function atmosphere(renderer: T.WebGLRenderer, scene: T.Scene) {
       renderer.setRenderTarget(null);
       next = t + 0.12;
     }
-    scene.background = target.texture;
-  };
+    scene.background = null;
+    return target.texture;
+  }
+  function particles(cam: T.PerspectiveCamera, depth: T.Texture) {
+    dust.material.uniforms.depthMap.value = depth;
+    renderer.autoClear = false;
+    renderer.render(overlay, cam);
+    renderer.autoClear = true;
+  }
+  return { weather, particles };
 }

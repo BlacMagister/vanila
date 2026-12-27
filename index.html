@@ -102,6 +102,115 @@
       position: static;
       background: #145456;
     }
+    [hidden] {
+      display: none !important;
+    }
+    header {
+      border: none;
+      background: none;
+      padding: 0;
+      box-shadow: none;
+    }
+    #location {
+      position: static;
+      gap: 6px;
+      padding: 0 12px;
+    }
+    #location svg {
+      width: 17px;
+      height: 17px;
+    }
+    #duo {
+      top: 52px;
+      height: 38px;
+      background: #723449eb;
+    }
+    dialog {
+      color: #193e3d;
+      border: 2px solid white;
+      padding: 22px;
+      border-radius: 24px;
+      width: min(92vw, 430px);
+      background: #fff9e9;
+      box-shadow: 0 12px 60px #10262055;
+      max-height: 88dvh;
+      overflow: auto;
+      font-size: 15px;
+    }
+    dialog,
+    dialog * {
+      touch-action: pan-y;
+    }
+    dialog::backdrop {
+      background: #0e283a70;
+    }
+    dialog form {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    dialog h2 {
+      margin: 0;
+      font-size: 21px;
+    }
+    dialog p {
+      line-height: 1.5;
+      font-weight: 500;
+    }
+    dialog button {
+      position: static;
+      background: #145456;
+    }
+    dialog form button {
+      background: #e7dfcb;
+      color: #193e3d;
+      box-shadow: none;
+      width: 38px;
+      height: 38px;
+      font-size: 22px;
+    }
+    #leave {
+      background: transparent;
+      color: #943d46;
+      box-shadow: none;
+      border: 1px solid #ce8c82;
+      margin-top: 12px;
+    }
+    #invite {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #c6b891;
+      user-select: all;
+      margin-bottom: 12px;
+    }
+    #map svg {
+      width: 100%;
+      margin-top: 16px;
+      border-radius: 14px;
+      display: block;
+    }
+    #map p {
+      margin-bottom: 0;
+    }
+    @media (max-width: 410px) {
+      #location,
+      #quality {
+        padding: 0 10px;
+        font-size: 13px;
+      }
+    }
+    @media (max-width: 335px) {
+      #location,
+      #quality {
+        font-size: 12px;
+        padding: 0 7px;
+      }
+      #location svg {
+        width: 14px;
+      }
+    }
     @media (max-width: 370px) {
       header,
       button {
@@ -119,10 +228,107 @@
     <button id="retry">Coba lagi</button>
   </section>
   <main>
-    <header><span id="sun">☀</span><span id="place">Pondok Rubi</span></header>
+    <header>
+      <button id="location" aria-label="Buka peta" title="Buka peta">
+        <span id="sun">☀</span><span id="place">Pondok Rubi</span>
+        <svg
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.65"
+          aria-hidden="true"
+        >
+          <path d="M2 4l5-2 6 2 5-2v14l-5 2-6-2-5 2zM7 2v14m6-12v14" />
+        </svg>
+      </button>
+    </header>
+    <button id="duo" hidden>♥ Berdua</button>
     <button id="quality">Grafis · Sedang</button>
     <div id="pad"><i></i></div>
     <button id="use" disabled></button>
   </main>
+  <dialog id="map" aria-labelledby="map-title">
+    <form method="dialog">
+      <h2 id="map-title">Peta lembah</h2>
+      <button aria-label="Tutup peta">×</button>
+    </form>
+    <svg
+      viewBox="-36 -9 72 43"
+      role="img"
+      aria-label="Kebun Sakura di barat, Telaga Biru di timur, Taman Hati di selatan"
+    >
+      <rect x="-36" y="-9" width="72" height="43" fill="#b7d690" />
+      <g fill="#8fbd72">
+        <ellipse cx="-27" cy="23" rx="14" ry="10" />
+        <ellipse cx="24" cy="24" rx="15" ry="13" />
+      </g>
+      <ellipse cx="23" cy="0" rx="8" ry="6" fill="#52b8cb" />
+      <g fill="#f2a9af">
+        <circle cx="-23" cy="1" r="6" />
+        <circle cx="-29" cy="4" r="4" />
+        <circle cx="-18" cy="3" r="4" />
+      </g>
+      <path
+        d="M0 0v23M-23 5v4h46V0"
+        stroke="#ffe7ab"
+        stroke-width="2.6"
+        fill="none"
+        stroke-linecap="round"
+      />
+      <path d="M-4 0v-4l4-3 4 3v4" fill="#a35d37" />
+      <path
+        d="M0 26Q-6 22 -3 20Q-1 19 0 21Q1 19 3 20Q6 22 0 26"
+        fill="#d34b75"
+      />
+      <g
+        font-size="2.85"
+        text-anchor="middle"
+        fill="#143833"
+        stroke="#fff8d5"
+        stroke-width=".8"
+        paint-order="stroke"
+      >
+        <text x="-23" y="14">Kebun Sakura</text>
+        <text x="23" y="14">Telaga Biru</text>
+        <text x="0" y="3">Pondok</text>
+        <text x="0" y="30">Taman Hati</text>
+      </g>
+      <circle
+        id="friend"
+        fill="#d6326c"
+        stroke="white"
+        stroke-width=".45"
+        r="1.25"
+      />
+      <circle
+        id="you"
+        fill="#164861"
+        stroke="white"
+        stroke-width=".45"
+        r="1.15"
+      />
+    </svg>
+    <p>
+      <b style="color: #164861">● Kamu</b> &nbsp;
+      <b style="color: #b22159">● Teman</b>
+    </p>
+  </dialog>
+  <dialog id="room" aria-labelledby="room-title">
+    <form method="dialog">
+      <h2 id="room-title">Main berdua</h2>
+      <button aria-label="Tutup">×</button>
+    </form>
+    <p id="status" role="status"></p>
+    <button id="create">Buat ruang</button>
+    <div id="sharing" hidden>
+      <input id="invite" aria-label="Tautan undangan" readonly />
+      <button id="copy">Salin tautan</button>
+      <p>
+        Siapa pun yang punya tautan bisa masuk saat ada tempat kosong. Lihat
+        peta untuk menemukan temanmu.
+      </p>
+    </div>
+    <button id="leave" hidden>Keluar dari ruang</button>
+  </dialog>
   <script type="module" src="./main.ts"></script>
 </html>
