@@ -84,6 +84,7 @@ export class SurfaceBatch {
     for (const [kind, parts] of this.parts) {
       const mesh = new T.Mesh(mergeGeometries(parts), material(kind));
       mesh.name = kind;
+      mesh.matrixAutoUpdate = false; // Part transforms have already been baked in.
       mesh.castShadow = mesh.receiveShadow = true;
       group.add(mesh);
     }
