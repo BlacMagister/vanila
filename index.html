@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+  />
+  <link rel="icon" href="data:," />
+  <title>Pondok Rubi</title>
+  <style>
+    * {
+      touch-action: none;
+      user-select: none;
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #a4dbea;
+      color: white;
+      font: 700 15px system-ui;
+    }
+    main {
+      position: fixed;
+      inset: max(16px, env(safe-area-inset-top))
+        max(18px, env(safe-area-inset-right))
+        max(22px, env(safe-area-inset-bottom))
+        max(18px, env(safe-area-inset-left));
+    }
+    header,
+    button,
+    #pad {
+      position: absolute;
+      border: 2px solid #ffffff85;
+      border-radius: 45px;
+      background: #143939cc;
+      color: white;
+      box-shadow: 0 4px 10px #16343124;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      height: 44px;
+      padding: 0 16px;
+      font: inherit;
+    }
+    #sun {
+      font-size: 26px;
+      color: #ffd15b;
+    }
+    button {
+      right: 0;
+      cursor: pointer;
+    }
+    #pad {
+      bottom: 0;
+      width: clamp(96px, 27vmin, 136px);
+      height: auto;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #16383755;
+    }
+    i {
+      position: absolute;
+      background: #fff9e5;
+      width: 42%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      box-shadow: 0 4px 0 #29281840;
+    }
+    #use {
+      bottom: 14px;
+      height: 56px;
+      background: #ffcc58;
+      color: #442918;
+      border: 3px solid #fff6d9;
+      box-shadow: 0 5px #a75b2e;
+    }
+    #use:disabled {
+      display: none;
+    }
+    @media (max-width: 370px) {
+      header,
+      button {
+        font-size: 13px;
+        padding: 0 10px;
+      }
+    }
+  </style>
+  <main>
+    <header><span id="sun">☀</span><span id="place">Pondok Rubi</span></header>
+    <button id="quality">Grafis · Sedang</button>
+    <div id="pad"><i></i></div>
+    <button id="use" disabled></button>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</html>

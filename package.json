@@ -1,0 +1,29 @@
+{
+  "name": "vanila",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlacMagister/vanila.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/BlacMagister/vanila/issues"
+  },
+  "homepage": "https://github.com/BlacMagister/vanila#readme",
+  "dependencies": {
+    "@types/three": "^0.180.0",
+    "prettier": "^3.10.3",
+    "three": "^0.180.0",
+    "typescript": "^7.1.2",
+    "vite": "^7.3.8"
+  }
+}
