@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "dev": "vite",
-    "build": "vite build --base=./"
+    "build": "npm run typecheck && vite build --base=./",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "repository": {
     "type": "git",
@@ -20,10 +22,12 @@
   },
   "homepage": "https://github.com/BlacMagister/vanila#readme",
   "dependencies": {
-    "@types/three": "^0.180.0",
-    "prettier": "^3.10.3",
-    "three": "^0.180.0",
-    "typescript": "^7.1.2",
-    "vite": "^7.3.8"
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
   }
 }

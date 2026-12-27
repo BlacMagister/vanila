@@ -79,6 +79,29 @@
     #use:disabled {
       display: none;
     }
+    #unsupported {
+      margin: min(15vh, max(8px, (100dvh - 320px) / 2)) auto 0;
+      max-height: calc(100dvh - 16px);
+      overflow-y: auto;
+      touch-action: pan-y;
+      width: min(90%, 26rem);
+      padding: 1.6rem;
+      border-radius: 24px;
+      color: #143939;
+      background: #fff9e5;
+      line-height: 1.5;
+    }
+    #unsupported * {
+      touch-action: pan-y;
+    }
+    #unsupported h1 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+    #retry {
+      position: static;
+      background: #145456;
+    }
     @media (max-width: 370px) {
       header,
       button {
@@ -87,6 +110,14 @@
       }
     }
   </style>
+  <section id="unsupported" hidden role="alert">
+    <h1>Pondok Rubi perlu WebGL 2</h1>
+    <p>
+      Grafis 3D belum bisa dimulai. Aktifkan akselerasi grafis di pengaturan
+      browser atau buka game di browser terbaru yang mendukung WebGL 2.
+    </p>
+    <button id="retry">Coba lagi</button>
+  </section>
   <main>
     <header><span id="sun">☀</span><span id="place">Pondok Rubi</span></header>
     <button id="quality">Grafis · Sedang</button>
